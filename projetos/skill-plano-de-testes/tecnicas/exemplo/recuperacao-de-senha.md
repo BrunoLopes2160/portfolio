@@ -26,24 +26,24 @@ Caso inventado para mostrar as técnicas de ponta a ponta. Não vem de nenhum pr
 
 ## 4. O plano
 
-| Funcionalidade | Grupo de contexto | Contexto dos dados | Cenário de teste | Resultado esperado |
+| Funcionalidade | Código de grupo | Contexto dos dados | Cenário de teste | Resultado esperado |
 |---|---|---|---|---|
-| Recuperação de senha (Pedir link) | Usuário cadastrado | Usuário ativo com e-mail cadastrado | Acessar login > Clicar em Esqueci a senha > Informar e-mail cadastrado > Enviar | Exibir mensagem neutra e enviar o link para o e-mail |
-| Recuperação de senha (Pedir link) |  | E-mail que não existe no sistema | Acessar login > Clicar em Esqueci a senha > Informar e-mail não cadastrado > Enviar | Exibir a mesma mensagem neutra e não enviar e-mail |
-| Recuperação de senha (Pedir link) | Usuário cadastrado | Usuário ativo com e-mail cadastrado | Pedir o link duas vezes > Abrir o primeiro link | Recusar o primeiro link |
-| Recuperação de senha (Nova senha) | Link válido | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha com 8 caracteres, letra e número > Salvar | Salvar a nova senha e permitir login com ela |
-| Recuperação de senha (Nova senha) | Link válido | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha com 7 caracteres > Salvar | Bloquear e exibir a regra da política de senha |
-| Recuperação de senha (Nova senha) | Link válido | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha só com letras > Salvar | Bloquear e exibir a regra da política de senha |
-| Recuperação de senha (Nova senha) | Link válido | Link pedido há menos de 1 hora e não usado | Abrir o link > Digitar uma senha | Exibir o indicador de força, se implementado |
-| Recuperação de senha (Link) |  | Link pedido há mais de 1 hora | Abrir o link | Informar que o link expirou e oferecer pedir um novo |
-| Recuperação de senha (Link) |  | Link já usado para trocar a senha | Abrir o mesmo link de novo | Recusar o link |
-| Login (Regressão) |  | Usuário que não pediu recuperação | Acessar login > Informar e-mail e senha atuais > Entrar | Entrar normalmente, como antes da mudança |
+| Recuperação de senha (Pedir link) | CTX-RecuperacaoDeSenha | Usuário ativo com e-mail cadastrado | Acessar login > Clicar em Esqueci a senha > Informar e-mail cadastrado > Enviar | Exibir mensagem neutra e enviar o link para o e-mail |
+| Recuperação de senha (Pedir link) | CTX-RecuperacaoDeSenha | E-mail que não existe no sistema | Acessar login > Clicar em Esqueci a senha > Informar e-mail não cadastrado > Enviar | Exibir a mesma mensagem neutra e não enviar e-mail |
+| Recuperação de senha (Pedir link) | CTX-RecuperacaoDeSenha | Usuário ativo com e-mail cadastrado | Pedir o link duas vezes > Abrir o primeiro link | Recusar o primeiro link |
+| Recuperação de senha (Nova senha) | CTX-RecuperacaoDeSenha | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha com 8 caracteres, letra e número > Salvar | Salvar a nova senha e permitir login com ela |
+| Recuperação de senha (Nova senha) | CTX-RecuperacaoDeSenha | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha com 7 caracteres > Salvar | Bloquear e exibir a regra da política de senha |
+| Recuperação de senha (Nova senha) | CTX-RecuperacaoDeSenha | Link pedido há menos de 1 hora e não usado | Abrir o link > Informar senha só com letras > Salvar | Bloquear e exibir a regra da política de senha |
+| Recuperação de senha (Nova senha) | CTX-RecuperacaoDeSenha | Link pedido há menos de 1 hora e não usado | Abrir o link > Digitar uma senha | Exibir o indicador de força, se implementado |
+| Recuperação de senha (Link) | CTX-RecuperacaoDeSenha | Link pedido há mais de 1 hora | Abrir o link | Informar que o link expirou e oferecer pedir um novo |
+| Recuperação de senha (Link) | CTX-RecuperacaoDeSenha | Link já usado para trocar a senha | Abrir o mesmo link de novo | Recusar o link |
+| Login (Regressão) | CTX-Login | Usuário que não pediu recuperação | Acessar login > Informar e-mail e senha atuais > Entrar | Entrar normalmente, como antes da mudança |
 
 Repare:
 
 - **Técnica 3:** o indicador de força só aparece "se implementado", porque a especificação diz "recomenda-se".
 - **Técnica 5:** as senhas inválidas estão em casos separados (curta e só letras), uma variável por caso.
-- **Técnica 8:** os cenários com "Link válido" usam a mesma massa e rodam juntos.
+- **Técnica 8:** todos os cenários da funcionalidade usam o mesmo código, `CTX-RecuperacaoDeSenha`, escrito igual. A regressão de login fica em `CTX-Login`, o grupo do módulo que ela confere.
 
 ## 5. Revisão com três leituras (técnica 10)
 

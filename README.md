@@ -12,7 +12,7 @@ Aqui está o detalhe de cada projeto que eu mostro no LinkedIn: o problema, o qu
 
 | Projeto | O que é | Status |
 |---|---|---|
-| [Skill de planos de teste](projetos/skill-plano-de-testes/README.md) | Skill no Claude que devolve cerca de 8h por plano e já foi usada por 12 testers. [As 10 técnicas](projetos/skill-plano-de-testes/tecnicas/README.md) estão abertas. | em uso |
+| [Skill de planos de teste](projetos/skill-plano-de-testes/README.md) | Skill no Claude que devolve cerca de 8h por plano e já foi usada por 12 testers. Abertos: [como criar a sua](projetos/skill-plano-de-testes/como-criar-a-sua/README.md) e [as 15 técnicas](projetos/skill-plano-de-testes/tecnicas/README.md). | em uso |
 | [Time de agentes de QA](projetos/time-de-agentes-qa/README.md) | Líder, documentador, usuário insistente, especialista de borda e automatizador, com lentes de qualidade. | em construção |
 | [Automação com agentes e Playwright](projetos/automacao-playwright-agentes/README.md) | Agentes no Claude Code que mapeiam telas, propõem testes que faltam e automatizam em Playwright. | piloto |
 | [QA Hub](projetos/qa-hub/README.md) | Cenários, execução, evidência com um clique, tickets e melhorias num lugar só. | em uso |

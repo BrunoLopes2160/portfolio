@@ -1,4 +1,6 @@
-# As 10 técnicas
+# As 15 técnicas
+
+# Parte 1: escrever o plano
 
 ## 1. Perguntas antes do plano
 
@@ -57,13 +59,13 @@
 
 **Por quê:** essas variações multiplicam o plano. Um plano de 20 cenários vira 80 e ninguém executa tudo.
 
-## 8. Agrupar por contexto de dados
+## 8. Código de grupo padronizado
 
-**Regra:** cenários que usam a mesma massa de dados e as mesmas pré-condições recebem o mesmo nome de grupo, escrito exatamente igual. Cenário sem par fica sem grupo.
+**Regra:** todo cenário recebe um código de grupo com padrão fixo: `CTX-` mais o nome do módulo, sem acento nem espaço (`CTX-RecuperacaoDeSenha`, `CTX-Login`). Cenário que não pertence a nenhum módulo vai para um grupo geral. No plano de versão, o código segue o bloco (técnica 11).
 
-**Por quê:** quem executa prepara o ambiente uma vez e roda o grupo inteiro. Na ferramenta de gestão de testes, o grupo vira filtro.
+**Por quê:** o código vira o agrupador quando o plano entra na ferramenta de gestão de testes. Com padrão fixo, a IA não inventa nome de grupo a cada plano, e uma letra diferente não cria um grupo novo sem querer.
 
-**Cuidado:** o grupo é definido pelos dados, não pela funcionalidade. Um grupo pode juntar cenários positivos, negativos e de perfis diferentes.
+**Evolução:** numa versão anterior eu agrupava pela massa de dados. Troquei pelo módulo de propósito, pra compor a estrutura nova, em que o plano entra direto na ferramenta.
 
 ## 9. Exemplos como referência, nunca como cópia
 
@@ -86,3 +88,69 @@ Em cada leitura ela caça três erros:
 - **Teste redundante:** dois cenários com os mesmos passos e o mesmo resultado, só com outra redação. Ação: unificar. (Variar perfil, navegador ou dado de borda não é redundância.)
 
 **Por quê:** é a revisão que um QA experiente faria no plano de outra pessoa, feita antes do plano chegar até você.
+
+
+# Parte 2: do plano à ferramenta
+
+As técnicas 1 a 10 cuidam de escrever um plano confiável. As de 11 a 15 cuidam do que vem depois: planejar uma versão inteira e colocar o plano na ferramenta de gestão de testes sem perder o controle.
+
+## 11. Plano de versão em camadas
+
+**Regra:** quando o pedido é o plano de uma versão inteira, e não de uma funcionalidade, o plano sai em quatro blocos, sempre nesta ordem:
+
+1. **Correções:** cada item corrigido da release note vira um cenário que confirma a correção.
+2. **Melhorias:** cada melhoria vira um cenário.
+3. **Ambientes de clientes:** uma verificação geral rápida (smoke test) de cada módulo afetado, só nos clientes que usam aquele módulo.
+4. **Regressão:** os fluxos principais, só dos módulos que a versão mexe.
+
+**Por quê:** é teste baseado em risco (risk-based testing) com análise de impacto. Testar tudo em toda versão não cabe no prazo. Testar só o que mudou deixa passar efeito colateral. As camadas ficam no meio do caminho, e a ordem coloca primeiro o que tem mais chance de quebrar.
+
+**Exemplo fictício:** a versão 3.2 de um app de tarefas mexe em Lembretes e Listas. Entram as correções e a melhoria da versão, a verificação geral de Lembretes e Listas em cada ambiente de cliente que usa esses módulos e os fluxos de regressão dos dois módulos. Relatórios, que a versão não tocou, fica de fora.
+
+## 12. Coleta num bloco só
+
+**Regra:** em vez de perguntar item por item, a IA manda um modelo pronto para a pessoa copiar, editar e colar de volta. Se não tiver correção ou melhoria, a pessoa escreve "nenhuma". Pergunta extra só sobre o item raso demais para virar teste: sem dizer o que mudou, onde ou como validar.
+
+```
+Versão: 3.2.0
+Módulos: Lembretes, Listas
+Correções:
+- #1234 | Lembretes | Lembrete repetido não disparava depois de editar o horário
+Melhorias:
+- Listas | Arrastar para reordenar itens
+```
+
+**Por quê:** dez perguntas soltas cansam e voltam respondidas pela metade. Um formulário em texto se responde em um minuto, e a IA recebe tudo no mesmo formato.
+
+## 13. A IA escreve, o código organiza
+
+**Regra:** a IA escreve o texto dos cenários. A ordem dos blocos, a numeração (T001, T002...) e os códigos de grupo saem de um script simples e determinístico, que também guarda a base fixa de fluxos de regressão e de quais módulos cada cliente usa.
+
+- Os códigos de grupo seguem o padrão da técnica 8, aplicado por bloco: `CTX-Correcao`, `CTX-Melhoria` e `CTX-<módulo>` na regressão.
+- O plano sai em tabela no chat. Planilha só quando alguém pede.
+
+**Por quê:** ordenar, numerar e padronizar é trabalho mecânico. Na mão da IA, trabalho mecânico varia de uma execução pra outra. No script, sai sempre igual, e a IA fica com a parte que precisa de interpretação.
+
+## 14. Gravar na ferramenta com trava
+
+**Regra:** a IA cadastra o plano na ferramenta de gestão de testes por MCP (Model Context Protocol), mas só como última etapa, depois que a pessoa viu o plano e disse sim. Antes de criar:
+
+- procura se já existe um plano com o mesmo nome naquela pasta; se existir, pergunta se reaproveita ou se muda o nome;
+- mostra o caminho da pasta, o nome exato do plano e quantos cenários vão subir.
+
+Depois de criar, ela lê o plano de volta. Se a quantidade de cenários não bater com a que foi enviada, ela avisa e não diz que deu certo. A chave de acesso fica configurada no ambiente e nunca aparece no texto.
+
+**Por quê:** é human-in-the-loop com verificação. Ler de volta é o que um QA faria com qualquer sistema: não confiar no "salvo com sucesso" e conferir o dado gravado.
+
+## 15. BDD que deriva, não inventa
+
+**Regra:** junto com o plano, a IA gera a documentação BDD em Gherkin só a partir dos cenários aprovados:
+
+- cada cenário vira um `Cenário`, com o ID dele no título;
+- cenários do mesmo contexto ficam juntos, com as pré-condições comuns no bloco `Contexto`;
+- a ordem é a mesma do plano;
+- o que ficou ambíguo vai para uma lista de pontos a confirmar.
+
+Se a importação do BDD na ferramenta falhar, o plano não trava: ela entrega o Gherkin no chat para anexar à mão e diz o que impediu a importação.
+
+**Por quê:** BDD escrito à parte se descola do plano rapidinho. Saindo da mesma fonte, plano e documentação contam a mesma história. E a falha parcial com plano B (graceful degradation) evita perder o trabalho todo por causa de um passo.
